@@ -1,0 +1,23 @@
+# Build artifacts
+.build/
+*.app/
+DerivedData/
+
+# Bundles / signing (never commit certs or keys)
+*.p12
+*.pem
+*.cer
+*.mobileprovision
+
+# macOS
+.DS_Store
+._*
+
+# Editor
+.vscode/
+.idea/
+*.xcuserstate
+
+# Logs / temp
+*.log
+/tmp/

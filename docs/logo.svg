@@ -1,0 +1,19 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BoloPrompt logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#00C2A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="46" fill="url(#g)"/>
+  <!-- microphone -->
+  <rect x="84" y="44" width="32" height="62" rx="16" fill="white"/>
+  <path d="M70 96a30 30 0 0 0 60 0" stroke="white" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <rect x="95.5" y="126" width="9" height="20" rx="4.5" fill="white"/>
+  <rect x="78" y="150" width="44" height="9" rx="4.5" fill="white"/>
+  <!-- waveform / prompt caret -->
+  <g stroke="white" stroke-width="8" stroke-linecap="round" opacity="0.95">
+    <line x1="139" y1="86" x2="139" y2="114"/>
+    <line x1="156" y1="76" x2="156" y2="124"/>
+  </g>
+</svg>

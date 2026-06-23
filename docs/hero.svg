@@ -1,0 +1,51 @@
+<svg width="820" height="220" viewBox="0 0 820 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BoloPrompt flow: speak in Urdu, transcribe on-device, get a polished English prompt">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="820" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E1116"/><stop offset="1" stop-color="#161B22"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7C5CFF"/><stop offset="1" stop-color="#00C2A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="220" rx="16" fill="url(#bg)"/>
+
+  <!-- Card 1: speak -->
+  <g transform="translate(28,46)">
+    <rect width="210" height="128" rx="14" fill="#1F2630" stroke="#2D3748"/>
+    <circle cx="42" cy="48" r="26" fill="url(#accent)"/>
+    <rect x="36" y="34" width="12" height="22" rx="6" fill="white"/>
+    <path d="M30 50a12 12 0 0 0 24 0" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <text x="86" y="44" fill="#E6EDF3" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="17" font-weight="700">Speak</text>
+    <text x="86" y="66" fill="#8B949E" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13">Urdu · 90+ langs</text>
+    <text x="24" y="104" fill="#C9D1D9" font-family="Geeza Pro,sans-serif" font-size="20" direction="rtl">یہ بٹن ٹھیک کرو…</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M250 110h44" stroke="url(#accent)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M288 104l8 6-8 6" stroke="url(#accent)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 2: BoloPrompt -->
+  <g transform="translate(305,46)">
+    <rect width="210" height="128" rx="14" fill="#1F2630" stroke="#2D3748"/>
+    <rect x="24" y="30" width="40" height="40" rx="11" fill="url(#accent)"/>
+    <rect x="39" y="38" width="10" height="17" rx="5" fill="white"/>
+    <path d="M34 54a10 10 0 0 0 20 0" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="78" y="48" fill="#E6EDF3" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="17" font-weight="800">BoloPrompt</text>
+    <text x="78" y="68" fill="#8B949E" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="12">on-device · ⌥Space</text>
+    <text x="24" y="100" fill="#8B949E" font-family="ui-monospace,Menlo,monospace" font-size="11">Whisper Large-v3 → Claude</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M527 110h44" stroke="url(#accent)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M565 104l8 6-8 6" stroke="url(#accent)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 3: prompt -->
+  <g transform="translate(582,46)">
+    <rect width="210" height="128" rx="14" fill="#1F2630" stroke="#2D3748"/>
+    <text x="20" y="34" fill="#E6EDF3" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700">Polished English prompt</text>
+    <rect x="20" y="48" width="170" height="9" rx="4.5" fill="#30363D"/>
+    <rect x="20" y="66" width="150" height="9" rx="4.5" fill="#30363D"/>
+    <rect x="20" y="84" width="170" height="9" rx="4.5" fill="#30363D"/>
+    <rect x="20" y="102" width="96" height="9" rx="4.5" fill="url(#accent)"/>
+  </g>
+</svg>
