@@ -1,49 +1,59 @@
 <div align="center">
 
-<img src="docs/logo.svg" alt="BoloPrompt logo" width="120"/>
+<img src="docs/logo.svg" alt="BoloPrompt logo" width="110"/>
 
 # BoloPrompt
 
-### Talk, don't type. Offline voice dictation for Mac that **never cuts you off** — speak Urdu (or 90+ languages) and get a polished English prompt for Claude Code, Cursor, and any AI tool.
+**Speak in Urdu (or any of 90+ languages) and get a clean English prompt back — all on your Mac, fully offline, with no time limit on how long you talk.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/atiqbitstream/boloprompt/ci.yml?branch=main&style=flat-square&label=build)](https://github.com/atiqbitstream/boloprompt/actions)
-[![License: MIT](https://img.shields.io/github/license/atiqbitstream/boloprompt?style=flat-square)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/atiqbitstream/boloprompt/ci.yml?branch=main&style=flat-square&label=build)](https://github.com/atiqbitstream/boloprompt/actions)
+&nbsp;
+[![License](https://img.shields.io/github/license/atiqbitstream/boloprompt?style=flat-square)](LICENSE)
+&nbsp;
 [![Stars](https://img.shields.io/github/stars/atiqbitstream/boloprompt?style=flat-square)](https://github.com/atiqbitstream/boloprompt/stargazers)
-[![macOS](https://img.shields.io/badge/macOS-14.0+-000000?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
-[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-M1%E2%80%93M4-FA7343?style=flat-square&logo=apple&logoColor=white)](#requirements)
-[![Swift](https://img.shields.io/badge/Swift-5.10+-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org/)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-7C5CFF?style=flat-square)](CONTRIBUTING.md)
+&nbsp;
+[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-555?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
+&nbsp;
+[![Swift](https://img.shields.io/badge/Swift-5.10%2B-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org/)
 
-<img src="docs/hero.svg" alt="BoloPrompt flow: speak in Urdu, transcribe on-device, get a polished English prompt" width="760"/>
+<br/>
 
-<a href="#-quick-start-one-command"><b>⚡ Quick Start</b></a> ·
-<a href="#-how-it-works"><b>How it works</b></a> ·
-<a href="#%EF%B8%8F-configuration"><b>Configuration</b></a> ·
-<a href="#-vs-superwhisper--wispr-flow--macwhisper"><b>Comparison</b></a> ·
-<a href="#-faq"><b>FAQ</b></a>
+<img src="docs/hero.svg" alt="Speak in Urdu, transcribe on-device, get a polished English prompt" width="720"/>
 
 </div>
 
----
+<br/>
 
-**BoloPrompt** is a free, open-source macOS menu-bar app for **unlimited-length voice dictation** that runs **100% offline** on Apple Silicon. Press a hotkey, speak for as long as you want — there's **no 40-second cutoff like ChatGPT voice mode** — and it transcribes your speech locally with **OpenAI Whisper Large-v3** (via [WhisperKit](https://github.com/argmaxinc/WhisperKit) on the Neural Engine). Then it runs your words through a headless **Claude Code** call and drops a clean, detailed **English prompt** right at your cursor.
+BoloPrompt is a small menu-bar app for macOS. You press a hotkey, talk for as long as you need, press it again, and the text shows up where your cursor is. The speech recognition runs locally on your Mac using Whisper, so nothing you say is sent anywhere.
 
-It was built for a specific pain: *thinking in Urdu, but needing polished English prompts for AI coding tools.* It works just as well for **any of 90+ languages** — or plain English dictation that doesn't send your voice to the cloud.
+I built it for a problem I had every day: I think in Urdu, but the AI coding tools I use want detailed prompts in English. ChatGPT's voice input kept cutting me off after about a minute, and typing everything out by hand was slow. So this records as long as I want, transcribes it on-device, and then runs the transcript through Claude Code to turn it into a proper English prompt — which it drops straight into the editor.
 
-> 🎙️ Speak naturally → 🧠 transcribe on-device → ✨ get a polished English prompt → 📋 pasted into Claude Code.
+It works just as well for plain English dictation, or any of the other languages Whisper supports. And if you don't want the prompt step at all, you can turn it off and use it as a private, no-limit dictation tool that types into any app.
 
-## ✨ Why BoloPrompt?
+<br/>
 
-- 🔒 **100% private & offline** — your voice never leaves your Mac. No cloud, no account, no telemetry, no subscription.
-- ⏱️ **No cutoff, ever** — dictate for 10 seconds or 10 minutes. Long, rambling thoughts are captured in full.
-- 🌍 **Urdu + 90+ languages** — accurate non-English speech-to-text on Apple Silicon, a genuinely under-served niche.
-- 🤖 **Speech → polished prompt** — not just raw text: your own prompt template turns messy speech into a detailed English prompt for **Claude Code, Cursor, Copilot,** or ChatGPT.
-- 🍎 **Lightweight & native** — a tiny Swift menu-bar app that runs on the Neural Engine. Loads the model on demand; unload it to reclaim RAM.
-- ⌨️ **Works everywhere** — pastes at your cursor in any app: terminal, editor, browser, notes.
+## What it does
 
-## ⚡ Quick Start (one command)
+- Records for as long as you keep talking. There is no 40-second cap like you get with ChatGPT voice.
+- Transcribes on your Mac with Whisper Large-v3 through [WhisperKit](https://github.com/argmaxinc/WhisperKit), running on the Neural Engine. Your audio never leaves the machine.
+- Handles Urdu and 90+ other languages, which most Mac dictation tools treat as an afterthought.
+- Optionally sends the transcript to Claude Code and pastes back a cleaned-up English prompt, ready for Cursor, Copilot, or the Claude Code terminal itself.
+- Stays out of the way. It lives in the menu bar, loads the model only when you need it, and you can unload it to free memory.
 
-> **Requirements:** an Apple Silicon Mac (M1–M4), macOS 14+, the Xcode Command Line Tools (`xcode-select --install`), and the [Claude Code CLI](https://docs.claude.com/en/docs/claude-code) for the prompt-building step.
+<br/>
+
+## Requirements
+
+- A Mac with Apple Silicon (M1 through M4).
+- macOS 14 or newer.
+- The Xcode Command Line Tools. If you don't have them: `xcode-select --install`.
+- The [Claude Code CLI](https://docs.claude.com/en/docs/claude-code), but only if you want the speech-to-English-prompt feature. Plain dictation works without it.
+
+<br/>
+
+## Install
+
+Clone the repo and run the setup script:
 
 ```bash
 git clone https://github.com/atiqbitstream/boloprompt.git
@@ -51,166 +61,151 @@ cd boloprompt
 ./install.sh
 ```
 
-That single command creates a local code-signing identity, builds the app, and bundles `BoloPrompt.app`. Then:
+The script creates a local signing identity, builds the app, and produces `BoloPrompt.app` in the project folder. Then:
 
-1. **Open the app:** `open BoloPrompt.app`
-2. **Grant permissions** when prompted: **Microphone** and **Accessibility** (System Settings → Privacy & Security → Accessibility → enable BoloPrompt), then relaunch once.
-3. **Press `⌥Space`**, speak, press `⌥Space` again. The first run downloads the Whisper model once (~1.5–3 GB) — after that it's instant.
+1. Open it with `open BoloPrompt.app`.
 
-That's it. 🎉
+2. Grant Microphone and Accessibility access when macOS asks. Accessibility lives under System Settings → Privacy & Security → Accessibility — switch BoloPrompt on, then quit and reopen it once. (macOS only hands keystroke access to apps that already had permission when they launched, so the relaunch matters.)
 
-## 🧠 How it works
+3. Press `Option + Space`, say something, and press it again. The first run downloads the Whisper model once (somewhere between 1.5 and 3 GB depending on the model). After that it loads from disk in a few seconds.
 
-```
-⌥Space ─▶ record (unlimited) ─▶ WhisperKit large-v3 (Neural Engine) ─▶ Urdu text
-       └▶ headless `claude -p` (your prompt template) ─▶ polished English prompt ─▶ pasted at cursor
-```
+To start it automatically at login, run `./install.sh --autostart`.
 
-1. **Capture** — `AVAudioEngine` records to a file for as long as you hold the session. No time limit.
-2. **Transcribe** — [WhisperKit](https://github.com/argmaxinc/WhisperKit) runs Whisper Large-v3 on the Apple Neural Engine, fully offline, with the language pinned (so Urdu never falls back to English).
-3. **Build the prompt** — your editable prompt template + the transcript are sent to a headless `claude -p` call, which returns a clean, detailed English prompt.
-4. **Inject** — the result is pasted at your cursor via the clipboard, landing directly in the Claude Code / Cursor / editor input.
+<br/>
 
-Toggle **"Make English Prompt"** off and BoloPrompt becomes a plain, private, unlimited dictation tool that pastes raw transcription anywhere.
+## How it works
 
-## 🎛️ Configuration
+The flow is four steps:
 
-Everything is in the menu-bar icon — no config files to hand-edit.
+1. **Capture.** An `AVAudioEngine` tap writes your microphone to a file for as long as the session is open. Nothing limits the length.
 
-| Setting | What it does |
-|--------|--------------|
-| **Edit Prompt…** | Edit the template that turns your speech into a prompt — in a real in-app editor. |
-| **Claude Settings → Model** | Haiku (fastest) · Sonnet (balanced) · Opus (best). |
-| **Claude Settings → Thinking Effort** | Low → Max. Higher = more thorough, slower. |
-| **Claude Settings → Mode** | Plain (recommended) · Auto · Plan. |
-| **Whisper Model** | Large-v3 (best accuracy) · Large-v3 Turbo (faster) · Small / Base (fastest). |
-| **Model Storage** | Show the model folder in Finder, or move it to another disk. |
-| **Make English Prompt** | Toggle the Claude step on/off (off = paste raw transcription). |
+2. **Transcribe.** WhisperKit runs Whisper Large-v3 on the Neural Engine, fully offline. The language is pinned, so Urdu stays Urdu instead of being guessed as English.
 
-The prompt template lives at `~/Library/Application Support/BoloPrompt/prompt.md` and is fully yours to customize.
+3. **Build the prompt.** The transcript and your prompt template are passed to a headless `claude -p` call, which returns a tidy English prompt.
 
-<details>
-<summary><b>Optional: launch at login</b></summary>
+4. **Paste.** The result goes to the clipboard and is pasted at the cursor, so it lands in whatever you had focused.
 
-```bash
-./install.sh --autostart
-```
+Turn off "Make English Prompt" in the menu and step 3 is skipped — you get the raw transcription instead.
 
-This installs a per-user LaunchAgent so BoloPrompt starts automatically when you log in.
-</details>
+<br/>
 
-## 📊 vs Superwhisper / Wispr Flow / MacWhisper
+## Settings
 
-| | **BoloPrompt** | Superwhisper | Wispr Flow | MacWhisper |
-|---|:---:|:---:|:---:|:---:|
-| Open source | ✅ | ❌ | ❌ | ❌ |
-| Free / no subscription | ✅ | Partly | ❌ | Partly |
-| 100% offline (local Whisper) | ✅ | ✅ | ❌ | ✅ |
-| Unlimited-length dictation | ✅ | ✅ | ✅ | ✅ |
-| Strong Urdu / non-English focus | ✅ | ⚠️ | ⚠️ | ⚠️ |
-| Speech → **polished AI prompt** | ✅ | ❌ | ❌ | ❌ |
-| Built for Claude Code / AI coding | ✅ | ❌ | ❌ | ❌ |
+Everything is in the menu-bar icon. There are no config files to edit by hand.
 
-> BoloPrompt isn't trying to be a general dictation suite — its edge is **turning non-English speech into a ready-to-run English prompt for AI coding tools**, fully offline.
+| Setting | What it controls |
+| --- | --- |
+| Edit Prompt | Opens an editor for the template that turns your speech into a prompt. |
+| Claude Settings → Model | Haiku, Sonnet, or Opus. |
+| Claude Settings → Thinking Effort | Low through Max. Higher is more thorough and slower. |
+| Claude Settings → Mode | Plain (the usual choice), Auto, or Plan. |
+| Whisper Model | Large-v3 for accuracy, Large-v3 Turbo for speed, or smaller models. |
+| Model Storage | Reveal the model folder in Finder, or move it to another disk. |
+| Make English Prompt | Toggle the Claude step. Off means paste the raw transcript. |
 
-## ❓ FAQ
+The prompt template is stored at `~/Library/Application Support/BoloPrompt/prompt.md` if you'd rather edit it directly.
 
-<details>
-<summary><b>Why does ChatGPT voice cut off after ~40 seconds, and does BoloPrompt fix that?</b></summary>
+<br/>
 
-Yes. ChatGPT's voice input truncates long speech. BoloPrompt records to a local file with **no time limit**, so a 10-minute monologue is captured in full and transcribed completely.
-</details>
+## How it compares
 
-<details>
-<summary><b>Is my voice sent to any server?</b></summary>
+There are several good dictation apps for the Mac. Here's where BoloPrompt sits.
 
-Transcription is **100% on-device** (WhisperKit on the Neural Engine) — nothing leaves your Mac. The optional "Make English Prompt" step calls Claude Code on your machine using *your* Claude account; turn it off for a fully local, raw-dictation workflow.
-</details>
+| | BoloPrompt | Superwhisper | Wispr Flow | MacWhisper |
+| --- | :---: | :---: | :---: | :---: |
+| Open source | Yes | No | No | No |
+| Free, no subscription | Yes | Partly | No | Partly |
+| Runs fully offline | Yes | Yes | No | Yes |
+| No length limit | Yes | Yes | Yes | Yes |
+| Built around non-English input | Yes | Partly | Partly | Partly |
+| Turns speech into an AI prompt | Yes | No | No | No |
 
-<details>
-<summary><b>How good is the Urdu speech-to-text?</b></summary>
+The others are more mature as general dictation tools. What BoloPrompt does differently is the prompt step: taking messy, non-English speech and handing back something you can paste straight into an AI coding assistant.
 
-It uses **Whisper Large-v3**, the strongest open model for spoken Urdu. Expect very usable results; the Claude prompt step also cleans up minor transcription slips. Smaller models are faster but less accurate for Urdu — Large-v3 is the default for a reason.
-</details>
+<br/>
 
-<details>
-<summary><b>Can I use it for plain English dictation, or other languages?</b></summary>
+## FAQ
 
-Absolutely. It supports **90+ languages**, and toggling off the prompt step gives you a private, unlimited, system-wide dictation tool that types wherever your cursor is.
-</details>
+**Why does ChatGPT voice cut off, and does this fix it?**
+ChatGPT's voice input stops after a short window and drops the rest. BoloPrompt records to a local file with no limit, so a long, rambling explanation comes through in full.
 
-<details>
-<summary><b>Do I need Claude Code?</b></summary>
+**Does any of my audio leave the Mac?**
+Transcription is entirely on-device. The only thing that touches the network is the optional prompt step, which calls Claude Code using your own account. Turn that off and it's fully local.
 
-Only for the speech → English-prompt feature. For raw offline dictation, you don't need it at all.
-</details>
+**How good is the Urdu?**
+It uses Whisper Large-v3, which is the strongest open model for spoken Urdu right now. It's not perfect — expect the occasional wrong word — but the prompt step usually irons out small slips. Smaller models are faster but noticeably worse for Urdu, which is why Large-v3 is the default.
 
-<details>
-<summary><b>"BoloPrompt is from an unidentified developer" — how do I open it?</b></summary>
+**Can I use it for English, or other languages?**
+Yes. It covers 90+ languages. With the prompt step off, it's just a private dictation tool that types wherever your cursor is.
 
-It's a locally-built, self-signed app. Right-click `BoloPrompt.app` → **Open** the first time, or allow it in System Settings → Privacy & Security. See [Troubleshooting](#-troubleshooting).
-</details>
+**Do I need Claude Code?**
+Only for the prompt feature. Raw dictation needs nothing extra.
 
-## 🛠️ Troubleshooting
+**macOS says it's from an unidentified developer.**
+It's a locally built app signed with your own identity. The first time, right-click `BoloPrompt.app` and choose Open, or allow it under System Settings → Privacy & Security.
 
-<details>
-<summary><b>Nothing pastes after I speak</b></summary>
+<br/>
 
-Accessibility permission isn't active. Enable **BoloPrompt** in System Settings → Privacy & Security → Accessibility, then **quit and relaunch** the app (macOS only grants keystroke access to apps that were trusted at launch).
-</details>
+## Troubleshooting
 
-<details>
-<summary><b>The hotkey doesn't start recording</b></summary>
+**Nothing pastes after I speak.**
+Accessibility access isn't active for the current build. Enable BoloPrompt under System Settings → Privacy & Security → Accessibility, then quit and relaunch — the permission only takes effect for an app that had it at launch.
 
-Make sure only one instance is running, and that you're pressing **`⌥Space`** (Option + Space). You can also use the menu-bar icon → **Start / Stop Recording**.
-</details>
+**The hotkey does nothing.**
+Make sure only one copy is running and that you're pressing Option + Space. You can also start and stop recording from the menu-bar icon.
 
-<details>
-<summary><b>A model download stalls</b></summary>
-
-Run the resilient downloader, which resumes through network drops:
+**A model download stalls partway.**
+Hugging Face's CDN occasionally drops mid-download. The included downloader resumes through that:
 
 ```bash
 ./download-model.sh openai_whisper-large-v3
 ```
-</details>
 
-<details>
-<summary><b>Permissions broke after rebuilding</b></summary>
+**Permissions broke after a rebuild.**
 
 ```bash
 tccutil reset Accessibility com.cnitsolution.bolo
 ```
-Then relaunch and re-grant once. (The included signing identity keeps permissions stable across normal rebuilds.)
-</details>
 
-## 🗺️ Roadmap
-- [ ] Notarized, signed `.dmg` in Releases + Homebrew cask
-- [ ] Live, streaming transcription display
-- [ ] Per-app prompt templates
-- [ ] Push-to-talk (hold) mode in addition to toggle
-- [ ] Auto-fallback to the resilient downloader inside the app
+Then relaunch and grant access once. Normal rebuilds keep the same signing identity, so this shouldn't happen often.
 
-## 🤝 Contributing
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports, language testing, docs, and PRs all help.
+<br/>
 
-## 📄 License
-[MIT](LICENSE) © 2026 atiqbitstream. Whisper models are © OpenAI under their respective licenses; CoreML conversions are provided by [Argmax / WhisperKit](https://github.com/argmaxinc/WhisperKit).
+## Roadmap
 
-## 🙏 Acknowledgements
-- [WhisperKit](https://github.com/argmaxinc/WhisperKit) by Argmax — on-device Whisper for Apple Silicon
-- [OpenAI Whisper](https://github.com/openai/whisper) — the speech recognition model
-- [Claude Code](https://docs.claude.com/en/docs/claude-code) — the prompt-building engine
-- [HotKey](https://github.com/soffes/HotKey) — global keyboard shortcuts
+- A signed, notarized `.dmg` in Releases, and a Homebrew cask.
+- Live transcription that appears as you speak.
+- Per-app prompt templates.
+- A press-and-hold mode in addition to the current toggle.
+- Fall back to the resilient downloader automatically when the built-in one stalls.
 
----
+<br/>
+
+## Contributing
+
+Issues, ideas, and pull requests are all welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). If you speak a language I haven't tested, trying it out and reporting how the transcription holds up is genuinely useful.
+
+<br/>
+
+## License
+
+MIT, see [LICENSE](LICENSE). The Whisper models belong to OpenAI under their own license; the CoreML versions come from [Argmax / WhisperKit](https://github.com/argmaxinc/WhisperKit).
+
+<br/>
+
+## Credits
+
+Built on the work of others:
+
+- [WhisperKit](https://github.com/argmaxinc/WhisperKit) for running Whisper on Apple Silicon.
+- [OpenAI Whisper](https://github.com/openai/whisper) for the speech model.
+- [Claude Code](https://docs.claude.com/en/docs/claude-code) for the prompt step.
+- [HotKey](https://github.com/soffes/HotKey) for the global shortcut.
+
+<br/>
 
 <div align="center">
 
-If BoloPrompt saves you some typing, please ⭐ **star the repo** — it genuinely helps others find it.
-
-### Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=atiqbitstream/boloprompt&type=Date)](https://star-history.com/#atiqbitstream/boloprompt&Date)
+If BoloPrompt saves you some typing, a star helps other people find it.
 
 </div>
